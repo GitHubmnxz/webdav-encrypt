@@ -1,0 +1,20 @@
+#!name = Surge LocalDevVPN 转 Loon
+#!desc = 为 SideStore / LiveContainer 提供本机回送，替代 LocalDevVPN。将 10.7.0.1/32 纳入 TUN 并反射回本机，同时关闭 TUN 的 IPv6 地址。移植自 derbalkon/surge-localdevvpn。
+#!author = derbalkon（Surge 原版） / Loon 移植：WorkBuddy
+#!homepage = https://github.com/derbalkon/surge-localdevvpn
+#!loon_version = 3.5.3(1007)
+#!date = 2026-12-01
+#!tag = 工具,SideStore,本机回环
+#!type = normal
+
+[General]
+# 关闭 TUN 的 IPv6 地址（对应 Surge 的 ipv6-vif = disabled）
+ipv6-vif = off
+# 让 10.7.0.1/32 进入 Loon TUN（对应 Surge 的 tun-included-routes）
+# 注意：Loon 不支持 %INSERT% / ${参数} 绑定，必须写裸 CIDR
+include-tun = 10.7.0.1/32
+
+[IP Rewrite]
+# 交换源/目的 IP 并回注本机协议栈，等效 Surge 的 reflect
+# 本模块只允许在插件中声明，写进主配置不生效
+10.7.0.1 = reflect
